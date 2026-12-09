@@ -20,7 +20,7 @@ const userSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// Hash mật khẩu trước khi lưu
+
 userSchema.pre('save', async function hashPassword(next) {
   if (!this.isModified('password')) return next();
   const salt = await bcrypt.genSalt(10);
@@ -28,7 +28,7 @@ userSchema.pre('save', async function hashPassword(next) {
   return next();
 });
 
-// So sánh mật khẩu
+
 userSchema.methods.matchPassword = function matchPassword(entered) {
   return bcrypt.compare(entered, this.password);
 };

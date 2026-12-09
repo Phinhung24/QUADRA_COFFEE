@@ -5,12 +5,12 @@ const VIETQR_BRAND = 'QRIBFTTA';
 
 /**
  * @param {object} p
- * @param {string} p.accountNo   - Số tài khoản nhận tiền
- * @param {string} p.acrBank     - Mã ngân hàng (NAPAS), vd: 970422 (MB Bank)
- * @param {number} p.amount      - Số tiền thanh toán
- * @param {string} p.addInfo     - Nội dung chuyển khoản
- * @param {string} p.accountName - Tên chủ tài khoản
- * @param {string} [p.acqId]     - Mã acquirer (BIN), mặc định lấy theo acrBank
+ * @param {string} p.accountNo  
+ * @param {string} p.acrBank    
+ * @param {number} p.amount      
+ * @param {string} p.addInfo     
+ * @param {string} p.accountName 
+ * @param {string} [p.acqId]     
  * @returns {Promise<{qrCode:string, qrDataUrl:string, bankInfo:string, source:string}>}
  */
 const generateQR = async ({
@@ -150,7 +150,6 @@ const sanitizeAddInfo = (info) =>
     .replace(/[^A-Z0-9]/g, '')
     .slice(0, 25);
 
-/** CRC-16/CCITT-FALSE (poly 0x1021, init 0xFFFF) */
 const crc16 = (str) => {
   let crc = 0xffff;
   for (let i = 0; i < str.length; i++) {

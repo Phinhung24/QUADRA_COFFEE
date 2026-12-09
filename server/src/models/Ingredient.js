@@ -6,7 +6,7 @@ const ingredientSchema = new mongoose.Schema(
     unit: { type: String, required: true, enum: ['kg', 'g', 'l', 'ml', 'ly', 'cái', 'hạt', 'túi', 'hộp'] },
     stock: { type: Number, default: 0, min: 0 },
     minStock: { type: Number, default: 0, min: 0 },
-    costPrice: { type: Number, default: 0, min: 0 }, // giá nhập mỗi đơn vị
+    costPrice: { type: Number, default: 0, min: 0 }, 
     supplier: { type: String, default: '' },
     note: { type: String, default: '' },
     isActive: { type: Boolean, default: true },

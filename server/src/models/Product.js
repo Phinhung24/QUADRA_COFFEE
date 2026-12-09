@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 
 const sizeOptionSchema = new mongoose.Schema(
   {
-    name: { type: String, required: true }, // S | M | L
+    name: { type: String, required: true },
     priceAdjust: { type: Number, default: 0 },
   },
   { _id: false }
@@ -39,7 +39,7 @@ const productSchema = new mongoose.Schema(
     description: { type: String, default: '' },
     image: { type: String, default: '' },
     price: { type: Number, required: [true, 'Giá là bắt buộc'], min: 0 },
-    costPrice: { type: Number, default: 0, min: 0 }, // giá vốn để tính lợi nhuận
+    costPrice: { type: Number, default: 0, min: 0 },
     category: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'Category',
@@ -53,13 +53,13 @@ const productSchema = new mongoose.Schema(
       {
         _id: false,
         ingredient: { type: mongoose.Schema.Types.ObjectId, ref: 'Ingredient' },
-        quantity: { type: Number, default: 0 }, // đơn vị tính theo tồn kho
+        quantity: { type: Number, default: 0 },
         unit: { type: String, default: 'kg' },
       },
     ],
-    isAvailable: { type: Boolean, default: true }, // ẩn/hiện (hết hàng)
+    isAvailable: { type: Boolean, default: true },
     isFeatured: { type: Boolean, default: false },
-    preparationTime: { type: Number, default: 3 }, // phút
+    preparationTime: { type: Number, default: 3 },
   },
   { timestamps: true }
 );

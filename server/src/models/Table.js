@@ -11,7 +11,7 @@ const tableSchema = new mongoose.Schema(
       default: 'available',
     },
     occupiedAt: { type: Date, default: null },
-    x: { type: Number, default: 0 }, // toạ độ trên sơ đồ
+    x: { type: Number, default: 0 },
     y: { type: Number, default: 0 },
     shape: { type: String, enum: ['square', 'round'], default: 'square' },
     isActive: { type: Boolean, default: true },

@@ -6,13 +6,13 @@ const orderItemSchema = new mongoose.Schema(
     name: { type: String, required: true },
     image: { type: String, default: '' },
     quantity: { type: Number, required: true, min: 1 },
-    price: { type: Number, required: true, min: 0 }, // đơn giá gốc
+    price: { type: Number, required: true, min: 0 }, 
     size: { type: String, default: '' },
     toppings: [{ _id: false, name: String, price: { type: Number, default: 0 } }],
     ice: { type: String, default: '100' },
     sugar: { type: String, default: '100' },
     note: { type: String, default: '' },
-    unitPrice: { type: Number, required: true, min: 0 }, // giá sau size + topping
+    unitPrice: { type: Number, required: true, min: 0 }, 
     total: { type: Number, required: true, min: 0 },
   },
   { _id: false }
@@ -53,8 +53,8 @@ const orderSchema = new mongoose.Schema(
       enum: ['preparing', 'shipping', 'delivered', 'returned'],
       default: null,
     },
-    shippingPartner: { type: String, default: '' }, // đơn vị vận chuyển
-    shippingNote: { type: String, default: '' }, // ghi chú của shipper
+    shippingPartner: { type: String, default: '' },
+    shippingNote: { type: String, default: '' },
     shippedAt: { type: Date },
     deliveredAt: { type: Date },
     deliveryStaff: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null },
